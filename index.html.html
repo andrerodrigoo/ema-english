@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#29ABE2">
+<title>EMA English</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ══ VARS ══ */
+:root{
+  --sky:#29ABE2;--sky-d:#1A8BB8;--sky-l:#E8F7FD;--sky-m:#B3E5FA;
+  --green:#34C759;--green-d:#28A745;--green-l:#E8F8ED;
+  --red:#FF3B30;--red-l:#FFF0EF;
+  --duck:#FFD900;
+  --bg:#FAFCFF;--bg2:#F5F8FF;
+  --text:#12151E;--text-m:#555;--text-l:#999;
+  --white:#fff;--border:rgba(41,171,226,.12);
+  --shadow:0 4px 20px rgba(41,171,226,.12);
+  --r:18px;--nav:66px;
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'Nunito',sans-serif;background:var(--bg);
+  color:var(--text);display:flex;flex-direction:column;
+  padding-top:var(--st);padding-bottom:calc(var(--nav)+var(--sb));
+}
+
+/* ══ SPLASH ══ */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(160deg,var(--sky-l),var(--white));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:splashOut .5s ease 2.6s forwards;
+}
+@keyframes splashOut{to{opacity:0;pointer-events:none;}}
+.sp-duck{font-size:88px;animation:duckWiggle 1s ease infinite alternate;filter:drop-shadow(0 10px 20px rgba(255,217,0,.35));}
+@keyframes duckWiggle{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-14px)}}
+.sp-name{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--sky);margin-top:16px;}
+.sp-tag{font-size:14px;color:var(--text-l);margin-top:6px;font-weight:700;}
+.sp-track{width:160px;height:4px;background:var(--sky-m);border-radius:10px;margin-top:30px;overflow:hidden;}
+.sp-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:10px;animation:spLoad 2.4s ease forwards;}
+@keyframes spLoad{from{width:0}to{width:100%}}
+
+/* ══ LOGIN ══ */
+#loginScreen{
+  position:fixed;inset:0;z-index:8000;
+  background:linear-gradient(160deg,var(--sky-l),var(--white));
+  display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px;
+}
+.lg-duck{font-size:64px;filter:drop-shadow(0 6px 14px rgba(255,217,0,.3));margin-bottom:12px;}
+.lg-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--sky);margin-bottom:4px;}
+.lg-sub{font-size:13px;color:var(--text-l);margin-bottom:28px;font-weight:600;}
+.lg-form{width:100%;max-width:320px;}
+.lg-err{
+  background:var(--red-l);color:var(--red);border-radius:12px;
+  padding:10px 14px;font-size:13px;font-weight:700;margin-bottom:12px;
+  display:none;align-items:center;gap:8px;border:1.5px solid rgba(255,59,48,.2);
+}
+.lg-err.show{display:flex;}
+.lg-lbl{font-size:11px;font-weight:800;color:var(--text-l);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;display:block;}
+.lg-inp{
+  width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:14px;
+  font-family:'Nunito';font-size:15px;font-weight:700;outline:none;color:var(--text);
+  background:#fff;margin-bottom:12px;transition:border-color .2s;
+}
+.lg-inp:focus{border-color:var(--sky);}
+
+/* ══ HEADER ══ */
+header{
+  background:rgba(255,255,255,.95);border-bottom:1.5px solid var(--border);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:11px 18px;display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;z-index:50;
+}
+.h-logo{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.h-duck{font-size:26px;display:inline-block;animation:headerDuck 4s ease infinite;}
+@keyframes headerDuck{0%,85%,100%{transform:rotate(0)}88%{transform:rotate(-10deg)}93%{transform:rotate(10deg)}}
+.h-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--sky);}
+.h-right{display:flex;align-items:center;gap:7px;}
+.pill{
+  display:flex;align-items:center;gap:4px;border-radius:30px;
+  padding:5px 10px;font-weight:800;font-size:12px;
+}
+.pill-xp{background:var(--sky-l);border:1.5px solid var(--sky-m);color:var(--sky-d);}
+.pill-str{background:#FFF3E0;border:1.5px solid #FFCC80;color:#E65100;}
+.pill-pro{
+  background:linear-gradient(135deg,var(--sky),var(--sky-d));
+  color:#fff;box-shadow:0 2px 8px rgba(41,171,226,.35);
+}
+
+/* ══ SCROLL ══ */
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+#scroll::-webkit-scrollbar{display:none;}
+main{max-width:480px;margin:0 auto;padding:14px 14px 6px;}
+
+/* ══ BOTTOM NAV ══ */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--nav)+var(--sb));
+  background:rgba(255,255,255,.97);border-top:1.5px solid var(--border);
+  backdrop-filter:blur(20px);
+  display:flex;align-items:flex-start;padding-top:6px;z-index:100;
+  box-shadow:0 -2px 16px rgba(0,0,0,.05);
+}
+.ni{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 2px;cursor:pointer;border:none;background:none;border-radius:14px;margin:0 2px;
+  transition:all .2s;
+}
+.ni-i{font-size:20px;transition:transform .2s;}
+.ni-l{font-size:10px;font-weight:800;color:var(--text-l);transition:color .2s;}
+.ni.active .ni-i{transform:scale(1.2);}
+.ni.active .ni-l{color:var(--sky);}
+.ni.active{background:var(--sky-l);}
+
+/* ══ SCREENS ══ */
+.screen{display:none;animation:fadeUp .3s ease;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ CARD ══ */
+.card{
+  background:var(--white);border-radius:var(--r);padding:18px;
+  margin-bottom:12px;box-shadow:var(--shadow);border:1.5px solid var(--border);
+}
+.ct{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--text);margin-bottom:3px;}
+.cs{font-size:12px;color:var(--text-l);margin-bottom:14px;font-weight:600;}
+
+/* ══ BTN ══ */
+.btn{
+  border:none;cursor:pointer;font-family:'Nunito';font-weight:800;
+  border-radius:50px;padding:12px 22px;font-size:14px;
+  transition:all .18s;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:active{transform:scale(.96);}
+.btn-sky{background:var(--sky);color:#fff;box-shadow:0 4px 14px rgba(41,171,226,.3);}
+.btn-sky:active{background:var(--sky-d);}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(52,199,89,.25);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-outline{background:#fff;color:var(--sky);border:2px solid rgba(41,171,226,.3);}
+.btn-gray{background:var(--bg2);color:var(--text-l);border:1.5px solid var(--border);}
+.btn-dark{background:var(--text);color:#fff;}
+.btn-full{width:100%;justify-content:center;font-size:15px;padding:14px;border-radius:14px;}
+
+/* ══ HOME ══ */
+.hero-card{
+  background:linear-gradient(135deg,var(--sky),var(--sky-d));
+  border-radius:var(--r);padding:20px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 24px rgba(41,171,226,.35);position:relative;overflow:hidden;
+}
+.hero-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.1);}
+.hero-card::after{content:'';position:absolute;bottom:-20px;left:30px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.06);}
+.hero-text h2{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:#fff;margin-bottom:3px;}
+.hero-text p{font-size:12px;color:rgba(255,255,255,.8);font-weight:600;}
+.hero-duck-wrap{font-size:60px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15));z-index:1;animation:heroFloat 2.5s ease infinite alternate;}
+@keyframes heroFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-8px) rotate(4deg)}}
+
+.goal-card{background:var(--white);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;border:1.5px solid var(--border);box-shadow:var(--shadow);}
+.goal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.goal-lbl{font-size:12px;font-weight:800;color:var(--text-l);text-transform:uppercase;letter-spacing:.4px;}
+.goal-pct{font-size:13px;font-weight:900;color:var(--sky);}
+.goal-bar{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.goal-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:10px;transition:width .6s ease;}
+
+.ad-card{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;
+  position:relative;box-shadow:var(--shadow);
+}
+.ad-tag{position:absolute;top:5px;right:8px;font-size:9px;color:var(--text-l);font-weight:700;text-transform:uppercase;}
+.ad-cta{margin-left:auto;background:var(--sky);color:#fff;border:none;border-radius:20px;padding:6px 13px;font-family:'Nunito';font-weight:800;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+
+.s-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.s-row h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;}
+
+.lessons-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.lcard{
+  background:var(--white);border-radius:var(--r);padding:15px;
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;box-shadow:var(--shadow);
+}
+.lcard:active{transform:scale(.96);}
+.lcard.free{border-color:var(--sky-m);}
+.lcard.locked{opacity:.7;cursor:default;}
+.lcard-icon{font-size:28px;margin-bottom:7px;}
+.lcard-name{font-size:13px;font-weight:900;color:var(--text);margin-bottom:2px;}
+.lcard-sub{font-size:11px;color:var(--text-l);font-weight:600;}
+.lcard-bar{height:3px;background:var(--bg2);border-radius:10px;margin-top:8px;overflow:hidden;}
+.lcard-fill{height:100%;border-radius:10px;}
+.pro-tag{position:absolute;top:8px;right:8px;background:var(--sky);color:#fff;border-radius:20px;padding:2px 8px;font-size:9px;font-weight:800;}
+
+.upsell{
+  background:linear-gradient(160deg,var(--sky-l),var(--white));
+  border:1.5px solid var(--sky-m);border-radius:var(--r);padding:18px;
+  margin-bottom:12px;text-align:center;cursor:pointer;transition:all .2s;
+}
+.upsell:active{transform:scale(.98);}
+.upsell h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--sky-d);margin-bottom:4px;}
+.upsell p{font-size:12px;color:var(--text-m);margin-bottom:14px;line-height:1.5;}
+.price-row{display:flex;gap:10px;justify-content:center;}
+.price-box{
+  background:#fff;border:1.5px solid var(--sky-m);border-radius:14px;
+  padding:10px 16px;color:var(--sky-d);
+}
+.price-box .pv{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;}
+.price-box .pl{font-size:11px;color:var(--text-l);}
+.price-box.best{background:var(--sky);border-color:var(--sky-d);}
+.price-box.best .pv,.price-box.best .pl{color:#fff;}
+
+.site-row{
+  background:linear-gradient(135deg,var(--sky-l),var(--white));
+  border:1.5px solid var(--sky-m);border-radius:var(--r);
+  padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .2s;
+}
+.site-row:active{transform:scale(.98);}
+.site-row-text h4{font-size:14px;font-weight:900;color:var(--sky-d);}
+.site-row-text p{font-size:11px;color:var(--text-l);font-weight:600;}
+
+/* ══ FLASHCARDS ══ */
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.fc-ctr{background:var(--sky-l);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;color:var(--sky-d);}
+.fc-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bg2);transition:all .3s;}
+.dot.cur{background:var(--sky);transform:scale(1.3);}
+.dot.ok{background:var(--green);}
+.dot.bad{background:var(--red);}
+.cat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.chip{border:1.5px solid var(--border);background:#fff;border-radius:20px;padding:5px 13px;font-family:'Nunito';font-weight:700;font-size:12px;cursor:pointer;transition:all .2s;color:var(--text-l);}
+.chip.active{border-color:var(--sky);background:var(--sky-l);color:var(--sky-d);}
+
+.fc-wrap{perspective:1200px;margin-bottom:14px;}
+.flipcard{
+  width:100%;min-height:190px;position:relative;
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,0,.2,1);
+  cursor:pointer;user-select:none;
+}
+.flipcard.flipped{transform:rotateY(180deg);}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--r);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:22px;text-align:center;
+}
+.fc-front{background:linear-gradient(160deg,var(--sky-l),#fff);border:2px solid var(--sky-m);}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--green-l),#fff);border:2px solid rgba(52,199,89,.3);}
+.fc-lv{position:absolute;top:10px;left:10px;background:var(--sky);color:#fff;border-radius:20px;padding:2px 9px;font-size:10px;font-weight:800;}
+.fc-back .fc-lv{background:var(--green);}
+.fc-em{font-size:48px;margin-bottom:8px;}
+.fc-wd{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--text);margin-bottom:4px;}
+.fc-ph{font-size:13px;color:var(--text-l);font-weight:600;margin-bottom:3px;}
+.fc-hint{font-size:11px;color:var(--text-l);font-weight:600;}
+.fc-tr{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--green-d);margin-bottom:5px;}
+.fc-ex{font-size:12px;color:var(--text-m);font-style:italic;}
+.fc-btns{display:flex;gap:8px;justify-content:center;}
+
+/* ══ QUIZ ══ */
+.qprog{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.qtrack{flex:1;height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.qfill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:10px;transition:width .4s;}
+.hearts{display:flex;gap:2px;}
+.hrt{font-size:16px;transition:all .3s;}
+.hrt.lost{filter:grayscale(1);opacity:.25;}
+.qstats{display:flex;gap:8px;margin-bottom:12px;}
+.qs{flex:1;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--shadow);}
+.qs-n{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;}
+.qs-l{font-size:10px;color:var(--text-l);font-weight:700;text-transform:uppercase;}
+.q-card{
+  background:linear-gradient(160deg,var(--sky-l),#fff);
+  border:2px solid var(--sky-m);border-radius:var(--r);
+  padding:20px;margin-bottom:14px;text-align:center;
+}
+.q-cat{font-size:10px;font-weight:800;color:var(--sky-d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.q-duck{font-size:34px;margin-bottom:7px;}
+.q-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;line-height:1.35;}
+.q-opts{display:grid;gap:9px;margin-bottom:14px;}
+.qopt{
+  background:#fff;border:2px solid var(--border);border-radius:14px;
+  padding:13px 15px;font-family:'Nunito';font-weight:700;font-size:14px;
+  cursor:pointer;transition:all .2s;color:var(--text);text-align:left;
+  display:flex;align-items:center;gap:11px;box-shadow:0 1px 6px rgba(0,0,0,.04);
+}
+.qopt:hover:not(:disabled){border-color:var(--sky);background:var(--sky-l);}
+.qopt.correct{border-color:var(--green);background:var(--green-l);color:var(--green-d);}
+.qopt.wrong{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.qopt:disabled{cursor:default;}
+.opt-l{
+  width:26px;height:26px;border-radius:8px;background:var(--bg2);
+  color:var(--text-l);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;flex-shrink:0;
+}
+.qopt.correct .opt-l{background:var(--green);color:#fff;}
+.qopt.wrong .opt-l{background:var(--red);color:#fff;}
+.qfb{border-radius:14px;padding:13px 15px;margin-bottom:12px;display:none;align-items:center;gap:9px;font-weight:700;font-size:14px;}
+.qfb.show{display:flex;}
+.qfb.correct{background:var(--green-l);color:var(--green-d);border:1.5px solid rgba(52,199,89,.3);}
+.qfb.wrong{background:var(--red-l);color:var(--red);border:1.5px solid rgba(255,59,48,.2);}
+.limit-box{
+  background:var(--sky-l);border:1.5px solid var(--sky-m);
+  border-radius:14px;padding:18px;margin-bottom:12px;text-align:center;
+}
+
+/* ══ PHRASES ══ */
+.psearch{
+  width:100%;padding:11px 15px;border:2px solid var(--border);border-radius:14px;
+  font-family:'Nunito';font-size:14px;font-weight:600;outline:none;color:var(--text);
+  margin-bottom:12px;transition:border-color .2s;background:#fff;
+}
+.psearch:focus{border-color:var(--sky);}
+.phrase-item{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:14px;margin-bottom:10px;transition:all .2s;box-shadow:var(--shadow);
+}
+.phrase-item:active{transform:scale(.99);}
+.pcat{display:inline-block;border-radius:20px;padding:2px 10px;font-size:10px;font-weight:800;text-transform:uppercase;margin-bottom:7px;}
+.pen{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:2px;}
+.ppt{font-size:13px;color:var(--text-m);font-weight:600;margin-bottom:4px;}
+.pctx{font-size:11px;color:var(--sky);font-weight:700;}
+.play-btn{
+  display:inline-flex;align-items:center;gap:5px;background:var(--sky-l);color:var(--sky-d);
+  border:none;border-radius:20px;padding:5px 12px;font-family:'Nunito';font-weight:800;font-size:12px;cursor:pointer;margin-top:8px;
+}
+
+/* ══ AI CHAT ══ */
+.scenario-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.scenario-row::-webkit-scrollbar{display:none;}
+.sc-btn{
+  border:1.5px solid var(--border);background:#fff;border-radius:20px;
+  padding:6px 13px;font-family:'Nunito';font-weight:700;font-size:12px;
+  cursor:pointer;transition:all .2s;color:var(--text-l);white-space:nowrap;
+}
+.sc-btn.active{border-color:var(--sky);background:var(--sky-l);color:var(--sky-d);}
+.chat-box{
+  background:var(--bg2);border-radius:var(--r);padding:14px;
+  min-height:250px;max-height:320px;overflow-y:auto;
+  margin-bottom:12px;display:flex;flex-direction:column;gap:10px;
+}
+.chat-box::-webkit-scrollbar{display:none;}
+.brow{display:flex;align-items:flex-end;gap:8px;}
+.brow.me{flex-direction:row-reverse;}
+.bav{font-size:22px;flex-shrink:0;}
+.bubble{
+  border-radius:18px;padding:10px 14px;max-width:82%;
+  position:relative;box-shadow:0 1px 6px rgba(0,0,0,.06);
+}
+.bubble.ema{background:#fff;border:1.5px solid var(--border);border-bottom-left-radius:4px;}
+.bubble.me{background:var(--sky);border-bottom-right-radius:4px;}
+.b-en{font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px;}
+.bubble.me .b-en{color:#fff;}
+.b-pt{font-size:11px;color:var(--sky);font-weight:700;}
+.bubble.me .b-pt{color:rgba(255,255,255,.75);}
+.b-ph{font-size:10px;color:var(--text-l);font-style:italic;}
+.bubble.me .b-ph{color:rgba(255,255,255,.5);}
+.typing{display:flex;gap:4px;align-items:center;padding:4px 0;}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--text-l);animation:tdot .8s infinite;}
+.tdot:nth-child(2){animation-delay:.15s;}
+.tdot:nth-child(3){animation-delay:.3s;}
+@keyframes tdot{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.qreplies{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.qr{
+  border:1.5px solid var(--sky-m);background:var(--sky-l);border-radius:20px;
+  padding:5px 11px;font-family:'Nunito';font-weight:700;font-size:12px;
+  color:var(--sky-d);cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.qr:active{transform:scale(.95);}
+.chat-inp-row{display:flex;gap:8px;}
+.chat-inp{
+  flex:1;padding:11px 15px;border:2px solid var(--border);border-radius:14px;
+  font-family:'Nunito';font-size:14px;font-weight:600;outline:none;color:var(--text);
+  background:#fff;transition:border-color .2s;
+}
+.chat-inp:focus{border-color:var(--sky);}
+.send-btn{
+  background:var(--sky);color:#fff;border:none;border-radius:14px;
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;flex-shrink:0;transition:all .2s;
+  box-shadow:0 2px 8px rgba(41,171,226,.3);
+}
+.send-btn:active{transform:scale(.93);}
+
+/* ══ PRONUNCIATION ══ */
+.pron-card{
+  background:linear-gradient(160deg,var(--sky-l),#fff);
+  border:2px solid var(--sky-m);border-radius:var(--r);
+  padding:20px;text-align:center;margin-bottom:12px;position:relative;
+}
+.pron-word{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;margin-bottom:5px;}
+.pron-ipa{font-size:15px;color:var(--sky-d);font-weight:700;margin-bottom:10px;}
+.pron-syls{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;}
+.syl{
+  background:rgba(41,171,226,.12);color:var(--sky-d);
+  border:1.5px solid rgba(41,171,226,.25);border-radius:8px;
+  padding:3px 11px;font-size:14px;font-weight:800;
+}
+.syl.stress{background:var(--sky);color:#fff;border-color:var(--sky);}
+.pron-tip{font-size:12px;color:var(--text-l);font-weight:600;}
+.pron-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+.ptip-box{
+  background:var(--sky-l);border:1.5px solid var(--sky-m);
+  border-radius:14px;padding:13px;margin-bottom:12px;
+}
+.ptip-title{font-size:12px;font-weight:800;color:var(--sky-d);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+.ptip-text{font-size:13px;color:var(--text-m);line-height:1.6;}
+.pron-list{display:grid;gap:8px;}
+.pron-row{
+  background:#fff;border:1.5px solid var(--border);border-radius:14px;
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:all .2s;box-shadow:var(--shadow);
+}
+.pron-row:active{transform:scale(.98);}
+.pron-row:hover{border-color:var(--sky-m);}
+.pr-word{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;}
+.pr-ipa{font-size:12px;color:var(--text-l);}
+.lv-tag{border-radius:20px;padding:2px 8px;font-size:10px;font-weight:800;color:#fff;}
+
+/* ══ PROGRESS ══ */
+.streak-hero{
+  background:linear-gradient(135deg,var(--sky),var(--sky-d));
+  border-radius:var(--r);padding:18px;margin-bottom:12px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 6px 20px rgba(41,171,226,.3);
+}
+.str-num{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:#fff;}
+.str-info h3{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:900;}
+.str-info p{font-size:12px;color:rgba(255,255,255,.8);font-weight:600;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.sc{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:13px;text-align:center;box-shadow:var(--shadow);
+}
+.sc-v{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;margin-bottom:2px;}
+.sc-l{font-size:10px;color:var(--text-l);font-weight:700;text-transform:uppercase;}
+.lvl-card{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.lvl-row{display:flex;align-items:center;gap:13px;margin-bottom:10px;}
+.lvl-em{font-size:42px;}
+.lvl-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;}
+.lvl-xp{font-size:12px;color:var(--text-l);font-weight:700;margin-bottom:6px;}
+.lvl-bar{height:8px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.lvl-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:10px;transition:width .5s;}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ach{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px;text-align:center;}
+.ach.ok{border-color:var(--sky-m);background:var(--sky-l);}
+.ach-icon{font-size:26px;margin-bottom:3px;}
+.ach-name{font-size:10px;font-weight:800;color:var(--text-l);}
+.ach.ok .ach-name{color:var(--sky-d);}
+
+/* ══ ADMIN ══ */
+.adm-head{background:var(--text);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.adm-head h2{color:#fff;font-family:'Playfair Display',serif;font-size:16px;font-weight:900;flex:1;}
+.adm-badge{background:var(--red);color:#fff;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;}
+.atabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;}
+.atabs::-webkit-scrollbar{display:none;}
+.atab{border:1.5px solid var(--border);background:#fff;border-radius:20px;padding:6px 13px;font-family:'Nunito';font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;color:var(--text-l);transition:all .2s;}
+.atab.active{border-color:var(--text);background:var(--text);color:#fff;}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.asc{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:11px;text-align:center;box-shadow:var(--shadow);}
+.asc-v{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;}
+.asc-l{font-size:10px;color:var(--text-l);font-weight:700;}
+.aform{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:12px;box-shadow:var(--shadow);}
+.aform h3{font-size:14px;font-weight:900;margin-bottom:11px;}
+.flbl{font-size:11px;font-weight:800;color:var(--text-l);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;display:block;}
+.finput{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito';font-size:13px;font-weight:600;outline:none;color:var(--text);transition:border-color .2s;margin-bottom:8px;background:#fff;}
+.finput:focus{border-color:var(--sky);}
+.fselect{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito';font-size:13px;font-weight:600;outline:none;color:var(--text);background:#fff;appearance:none;cursor:pointer;margin-bottom:8px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.clist{display:grid;gap:7px;}
+.citem{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:11px;display:flex;align-items:center;justify-content:space-between;}
+.ci-w{font-size:13px;font-weight:800;}
+.ci-m{font-size:11px;color:var(--text-l);}
+.ibtn{width:30px;height:30px;border-radius:8px;border:none;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;}
+.ibtn-del{background:var(--red-l);color:var(--red);}
+
+/* ══ PAYWALL SHEET ══ */
+.moverlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(6px);
+  align-items:flex-end;justify-content:center;
+}
+.moverlay.show{display:flex;}
+.msheet{
+  background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:480px;
+  padding:22px 22px 36px;animation:sheetUp .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;max-height:94vh;overflow-y:auto;
+}
+.msheet::-webkit-scrollbar{display:none;}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhandle{width:36px;height:4px;background:var(--bg2);border-radius:2px;margin:0 auto 18px;}
+.mclose{
+  position:absolute;top:18px;right:18px;width:30px;height:30px;
+  border-radius:50%;background:var(--bg2);border:none;font-size:15px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-l);
+}
+.pw-duck{font-size:52px;text-align:center;margin-bottom:8px;}
+.pw-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;text-align:center;color:var(--sky-d);margin-bottom:5px;}
+.pw-sub{font-size:13px;color:var(--text-m);text-align:center;margin-bottom:18px;line-height:1.55;font-weight:600;}
+
+/* PLAN CARDS - FIXED PRICES */
+.plan-cards{display:grid;gap:10px;margin-bottom:18px;}
+.pcard{border:2px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all .2s;position:relative;}
+.pcard.sel{border-color:var(--sky);background:var(--sky-l);}
+.pcard:active{transform:scale(.98);}
+.pc-row{display:flex;align-items:center;justify-content:space-between;}
+.pc-left{}
+.pc-name{font-size:15px;font-weight:900;margin-bottom:3px;}
+.pc-price{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--sky);}
+.pc-price span{font-size:13px;color:var(--text-l);font-family:'Nunito';}
+.pc-desc{font-size:11px;color:var(--text-l);font-weight:600;margin-top:3px;}
+.pc-economy{
+  display:inline-block;background:var(--green-l);color:var(--green-d);
+  border-radius:20px;padding:2px 9px;font-size:11px;font-weight:800;
+}
+.pbadge{
+  position:absolute;top:-10px;right:12px;
+  background:linear-gradient(90deg,var(--sky),var(--sky-d));color:#fff;
+  border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;
+  box-shadow:0 2px 8px rgba(41,171,226,.35);
+}
+.pradio{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.pcard.sel .pradio{border-color:var(--sky);background:var(--sky);}
+.pcard.sel .pradio::after{content:'✓';font-size:11px;color:#fff;font-weight:900;}
+
+.feat-list{margin-bottom:18px;}
+.feat-row{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13px;font-weight:600;color:var(--text-m);}
+.feat-ic{font-size:15px;width:20px;text-align:center;}
+
+/* PAY BUTTON */
+.pay-btn{
+  width:100%;padding:16px;border-radius:16px;border:none;cursor:pointer;
+  font-family:'Nunito';font-weight:900;font-size:16px;
+  background:linear-gradient(135deg,var(--sky),var(--sky-d));
+  color:#fff;box-shadow:0 6px 20px rgba(41,171,226,.35);
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-bottom:8px;
+}
+.pay-btn:active{transform:scale(.98);box-shadow:0 2px 8px rgba(41,171,226,.2);}
+.pay-note{text-align:center;font-size:11px;color:var(--text-l);font-weight:600;margin-bottom:16px;}
+.pay-demo-sep{height:1px;background:var(--border);margin-bottom:14px;}
+.pay-demo-lbl{text-align:center;font-size:11px;color:var(--text-l);margin-bottom:8px;}
+
+/* ══ REC MODAL ══ */
+.recmodal{
+  background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:480px;
+  padding:22px 22px 36px;text-align:center;
+  animation:sheetUp .35s cubic-bezier(.34,1.56,.64,1);
+}
+.rwaves{display:flex;align-items:center;justify-content:center;gap:5px;height:48px;margin:14px 0;}
+.rwave{width:6px;background:var(--bg2);border-radius:3px;transition:background .3s;}
+.rwaves.active .rwave{animation:waveUp .8s ease infinite;background:var(--red);}
+.rwave:nth-child(2){height:26px;animation-delay:.1s!important;}
+.rwave:nth-child(3){height:38px;animation-delay:.2s!important;}
+.rwave:nth-child(4){height:26px;animation-delay:.3s!important;}
+.rwave:nth-child(5){height:18px;animation-delay:.4s!important;}
+@keyframes waveUp{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.2)}}
+
+/* ══ CELEBRATION ══ */
+#cel{display:none;position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden;}
+.cp{position:absolute;border-radius:2px;animation:cpFall 3s ease-in forwards;}
+@keyframes cpFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ══ TOAST ══ */
+.toast{
+  position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-16px);
+  background:var(--text);color:#fff;border-radius:30px;
+  padding:9px 18px;font-size:13px;font-weight:700;
+  z-index:9000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-duck">🐥</div>
+  <div class="sp-name">EMA English</div>
+  <div class="sp-tag">Inglês que faz sentido para a sua vida</div>
+  <div class="sp-track"><div class="sp-fill"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="lg-duck">🐥</div>
+  <div class="lg-title">EMA English</div>
+  <div class="lg-sub">Acesso Administrativo</div>
+  <div class="lg-form">
+    <div class="lg-err" id="lgErr">❌ Usuário ou senha incorretos</div>
+    <label class="lg-lbl">Usuário</label>
+    <input class="lg-inp" id="lgU" type="text" placeholder="Seu usuário" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')doLogin()">
+    <label class="lg-lbl">Senha</label>
+    <input class="lg-inp" id="lgP" type="password" placeholder="Sua senha" autocomplete="current-password" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn btn-sky btn-full" onclick="doLogin()" style="margin-top:4px;">Entrar →</button>
+    <button class="btn btn-gray btn-full" onclick="closeLogin()" style="margin-top:8px;">← Voltar ao app</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="h-logo" id="hLogo">
+    <span class="h-duck">🐥</span>
+    <span class="h-brand">EMA English</span>
+  </div>
+  <div class="h-right">
+    <div class="pill pill-xp">⚡ <span id="xpVal">0</span></div>
+    <div class="pill pill-str">🔥 <span id="strVal">1</span></div>
+    <div class="pill pill-pro hidden" id="proBadge">👑 PRO</div>
+  </div>
+</header>
+
+<div id="scroll">
+<main>
+
+<!-- ══ HOME ══ -->
+<div id="screen-home" class="screen active">
+
+  <div class="hero-card">
+    <div class="hero-text">
+      <h2 id="greet">Bom dia! 👋</h2>
+      <p>Pronto para aprender inglês hoje?</p>
+    </div>
+    <div class="hero-duck-wrap">🐥</div>
+  </div>
+
+  <div class="goal-card">
+    <div class="goal-row">
+      <span class="goal-lbl">Meta diária</span>
+      <span class="goal-pct" id="goalPct">20%</span>
+    </div>
+    <div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:20%"></div></div>
+  </div>
+
+  <div class="ad-card" id="adCard">
+    <span class="ad-tag">Anúncio</span>
+    <span style="font-size:32px;">🎓</span>
+    <div>
+      <div style="font-size:13px;font-weight:800;">Curso de Inglês Online</div>
+      <div style="font-size:11px;color:var(--text-l);">Aprenda com professores nativos!</div>
+    </div>
+    <button class="ad-cta">Ver mais</button>
+  </div>
+
+  <div class="s-row"><h2>Suas lições</h2></div>
+  <div class="lessons-grid">
+    <div class="lcard free" onclick="goScreen('flashcards')">
+      <div class="lcard-icon">🃏</div>
+      <div class="lcard-name">Flashcards</div><div class="lcard-sub">20 palavras</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--sky);width:30%"></div></div>
+    </div>
+    <div class="lcard free" onclick="goScreen('quiz')">
+      <div class="lcard-icon">🧠</div>
+      <div class="lcard-name">Quiz</div><div class="lcard-sub">3/dia grátis</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--green);width:0%"></div></div>
+    </div>
+    <div class="lcard free" onclick="goScreen('phrases')">
+      <div class="lcard-icon">💬</div>
+      <div class="lcard-name">Frases</div><div class="lcard-sub">5 grátis</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--sky);width:0%"></div></div>
+    </div>
+    <div class="lcard" id="aiCard" onclick="handleAI()">
+      <div class="pro-tag" id="aiPro">👑 PRO</div>
+      <div class="lcard-icon">🤖</div>
+      <div class="lcard-name">EMA Bot IA</div><div class="lcard-sub">Conversação</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--sky);width:0%"></div></div>
+    </div>
+    <div class="lcard" id="pronCard" onclick="handlePron()">
+      <div class="pro-tag" id="pronPro">👑 PRO</div>
+      <div class="lcard-icon">🎤</div>
+      <div class="lcard-name">Pronúncia</div><div class="lcard-sub">Fonética</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--sky);width:0%"></div></div>
+    </div>
+    <div class="lcard free" onclick="goScreen('progress')">
+      <div class="lcard-icon">🏆</div>
+      <div class="lcard-name">Progresso</div><div class="lcard-sub">Ver tudo</div>
+      <div class="lcard-bar"><div class="lcard-fill" style="background:var(--sky);width:60%"></div></div>
+    </div>
+  </div>
+
+  <div class="upsell" onclick="openPaywall()" id="homeUpsell">
+    <div style="font-size:36px;margin-bottom:7px;">🐥✨</div>
+    <h3>Desbloqueie o EMA PRO!</h3>
+    <p>IA, Pronúncia completa, sem anúncios e muito mais para sua jornada no inglês.</p>
+    <div class="price-row">
+      <div class="price-box"><div class="pv">R$9,90</div><div class="pl">por mês</div></div>
+      <div class="price-box best"><div class="pv">R$70</div><div class="pl">por ano 🔥</div></div>
+    </div>
+  </div>
+
+  <div class="site-row" onclick="openSite()">
+    <span style="font-size:32px;">🌐</span>
+    <div class="site-row-text">
+      <h4>Site de Download</h4>
+      <p>Compartilhe o EMA English com amigos!</p>
+    </div>
+    <span style="font-size:18px;color:var(--sky);">→</span>
+  </div>
+
+</div>
+
+<!-- ══ FLASHCARDS ══ -->
+<div id="screen-flashcards" class="screen">
+  <div class="card">
+    <div class="fc-top">
+      <div><div class="ct">🃏 Flashcards</div><div class="cs">Toque no card para virar!</div></div>
+      <div class="fc-ctr" id="fcCtr">1/20</div>
+    </div>
+    <div class="cat-row" id="catRow"></div>
+    <div class="fc-dots" id="fcDots"></div>
+    <div class="fc-wrap">
+      <div class="flipcard" id="flipcard" onclick="flipFC()">
+        <div class="fc-face fc-front">
+          <div class="fc-lv" id="fcLv">A1</div>
+          <div class="fc-em" id="fcEm">🌟</div>
+          <div class="fc-wd" id="fcWd">Hello</div>
+          <div class="fc-ph" id="fcPh">/həˈloʊ/</div>
+          <div class="fc-hint">Toque para ver a tradução →</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-lv">✓</div>
+          <div class="fc-em" id="fcEm2">🌟</div>
+          <div class="fc-tr" id="fcTr">Olá</div>
+          <div class="fc-ex" id="fcEx">"Hello, how are you?"</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-btns">
+      <button class="btn btn-red" onclick="markFC(false)">😕 Difícil</button>
+      <button class="btn btn-sky" onclick="speak(fcWord())">🔊 Ouvir</button>
+      <button class="btn btn-green" onclick="markFC(true)">✅ Sei!</button>
+    </div>
+    <div style="text-align:center;margin-top:11px;">
+      <button class="btn btn-gray" onclick="nextFC()">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="screen-quiz" class="screen">
+  <div class="card">
+    <div class="ct">🧠 Quiz</div>
+    <div class="cs">Teste seus conhecimentos!</div>
+    <div class="qprog">
+      <div class="qtrack"><div class="qfill" id="qFill" style="width:0%"></div></div>
+      <div class="hearts" id="qHearts">
+        <span class="hrt">❤️</span><span class="hrt">❤️</span><span class="hrt">❤️</span>
+      </div>
+    </div>
+    <div class="qstats">
+      <div class="qs"><div class="qs-n" style="color:var(--green)" id="qC">0</div><div class="qs-l">✅ Certas</div></div>
+      <div class="qs"><div class="qs-n" style="color:var(--red)" id="qW">0</div><div class="qs-l">❌ Erradas</div></div>
+      <div class="qs"><div class="qs-n" style="color:var(--sky)" id="qS">0</div><div class="qs-l">🔥 Seq.</div></div>
+    </div>
+    <div id="qLimit" class="limit-box hidden">
+      <div style="font-size:36px;margin-bottom:7px;">🐥</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;margin-bottom:5px;">Limite diário atingido!</div>
+      <div style="font-size:13px;color:var(--text-m);margin-bottom:14px;line-height:1.5;">No plano grátis você tem 3 perguntas por dia. Assine o PRO e pratique sem limites!</div>
+      <button class="btn btn-sky btn-full" onclick="openPaywall()">👑 Desbloquear ilimitado</button>
+    </div>
+    <div id="qCont">
+      <div class="q-card">
+        <div class="q-duck">🐥</div>
+        <div class="q-cat" id="qCat">CATEGORIA</div>
+        <div class="q-text" id="qText">Carregando...</div>
+      </div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="qfb" id="qFb"><span id="fbDuck">🐥</span><span id="fbText"></span></div>
+      <div style="text-align:center;">
+        <button class="btn btn-sky btn-full" id="nextQBtn" onclick="loadQuiz()" style="display:none;">Próxima →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHRASES ══ -->
+<div id="screen-phrases" class="screen">
+  <div class="card">
+    <div class="ct">💬 Frases do Dia a Dia</div>
+    <div class="cs">Situações reais do cotidiano</div>
+    <input class="psearch" type="search" placeholder="🔍 Buscar frase..." id="pSearch" oninput="filterPhrases()">
+    <div id="pCont"></div>
+    <div id="pLimit" class="hidden" style="text-align:center;padding:18px 0;">
+      <div style="font-size:38px;margin-bottom:8px;">🐥</div>
+      <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:900;margin-bottom:5px;">Quer ver mais frases?</div>
+      <div style="font-size:13px;color:var(--text-m);margin-bottom:14px;line-height:1.5;">O PRO desbloqueia todas as frases com áudio!</div>
+      <button class="btn btn-sky btn-full" onclick="openPaywall()">👑 Ver todas</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AI CHAT ══ -->
+<div id="screen-ai" class="screen">
+  <div class="card">
+    <div class="ct">🤖 EMA Bot</div>
+    <div class="cs">Converse em inglês com nossa IA!</div>
+    <div class="scenario-row" id="scenRow"></div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="qreplies" id="qReplies"></div>
+    <div class="chat-inp-row">
+      <input class="chat-inp" id="chatInp" placeholder="Digite em inglês ou português..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="send-btn" onclick="sendMsg()">➤</button>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn btn-gray" style="font-size:12px;padding:8px 16px;" onclick="resetChat()">🔄 Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRONUNCIATION ══ -->
+<div id="screen-pronunciation" class="screen">
+  <div id="pronLocked" class="card">
+    <div class="ct">🎤 Pronúncia</div><div class="cs">Recurso exclusivo PRO</div>
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:900;margin-bottom:6px;">Desbloqueado no PRO</div>
+      <div style="font-size:13px;color:var(--text-m);margin-bottom:16px;line-height:1.5;">Guia fonético, divisão silábica e prática de voz!</div>
+      <button class="btn btn-sky btn-full" onclick="openPaywall()">👑 Assinar agora</button>
+    </div>
+  </div>
+  <div id="pronUnlocked" class="hidden">
+    <div class="card">
+      <div class="ct">🎤 Pronúncia</div><div class="cs">Aprenda a pronunciar corretamente!</div>
+      <div class="pron-card">
+        <div class="fc-lv" id="pLv" style="background:var(--sky);">A2</div>
+        <div class="pron-word" id="pWord">Beautiful</div>
+        <div class="pron-ipa" id="pIpa">/ˈbjuːtɪfəl/</div>
+        <div class="pron-syls" id="pSyls"></div>
+        <div class="pron-tip" id="pTip"></div>
+      </div>
+      <div class="pron-actions">
+        <button class="btn btn-sky" onclick="speakPron()">🔊 Normal</button>
+        <button class="btn btn-outline" onclick="speakPronSlow()">🐢 Devagar</button>
+        <button class="btn btn-red" onclick="openRec()">🎙️ Praticar</button>
+      </div>
+      <div class="ptip-box">
+        <div class="ptip-title">💡 Como pronunciar</div>
+        <div class="ptip-text" id="pHow"></div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:900;margin-bottom:10px;">📚 Mais palavras</div>
+      <div class="pron-list" id="pronList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROGRESS ══ -->
+<div id="screen-progress" class="screen">
+  <div class="streak-hero">
+    <div class="str-num">🔥1</div>
+    <div class="str-info"><h3>Dias seguidos!</h3><p>Continue assim, você está indo muito bem!</p></div>
+    <div style="font-size:50px;margin-left:auto;animation:heroFloat 2s ease infinite alternate;">🐥</div>
+  </div>
+  <div class="lvl-card">
+    <div class="lvl-row">
+      <div class="lvl-em" id="lvlEm">🐣</div>
+      <div style="flex:1">
+        <div class="lvl-name" id="lvlName">Iniciante</div>
+        <div class="lvl-xp" id="lvlXP">0 / 100 XP</div>
+        <div class="lvl-bar"><div class="lvl-fill" id="lvlFill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="sc-v" style="color:var(--sky)" id="stCards">0</div><div class="sc-l">Cards</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--green)" id="stKnown">0</div><div class="sc-l">Aprendidas</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--sky-d)" id="stXP">0</div><div class="sc-l">XP Total</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--red)" id="stQC">0</div><div class="sc-l">Quiz certas</div></div>
+  </div>
+  <div class="card">
+    <div class="ct" style="margin-bottom:10px;">🏅 Conquistas</div>
+    <div class="ach-grid" id="achGrid"></div>
+  </div>
+  <div style="text-align:center;margin-bottom:12px;">
+    <button onclick="openLogin()" style="background:none;border:none;color:var(--text-l);font-family:'Nunito';font-size:12px;font-weight:700;cursor:pointer;padding:8px 16px;">⚙️ Acesso Administrador</button>
+  </div>
+  <div class="upsell hidden" id="progUpsell" onclick="openPaywall()">
+    <div style="font-size:34px;margin-bottom:6px;">🐥⚡</div>
+    <h3>Acelere seu aprendizado!</h3>
+    <p>EMA PRO — Sem limites, sem anúncios, mais conteúdo.</p>
+    <div class="price-row">
+      <div class="price-box"><div class="pv">R$9,90</div><div class="pl">/mês</div></div>
+      <div class="price-box best"><div class="pv">R$70</div><div class="pl">/ano 🔥</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN ══ -->
+<div id="screen-admin" class="screen">
+  <div class="adm-head">
+    <span style="font-size:22px;">⚙️</span>
+    <h2>Painel do Moderador</h2>
+    <span class="adm-badge">ADMIN</span>
+  </div>
+  <div class="astats">
+    <div class="asc"><div class="asc-v" style="color:var(--sky)">127</div><div class="asc-l">Usuários</div></div>
+    <div class="asc"><div class="asc-v" style="color:var(--green)">23</div><div class="asc-l">PRO</div></div>
+    <div class="asc"><div class="asc-v" style="color:var(--sky-d)">R$227</div><div class="asc-l">Receita</div></div>
+  </div>
+  <div class="atabs" id="atabs">
+    <button class="atab active" onclick="admTab('words',this)">📝 Palavras</button>
+    <button class="atab" onclick="admTab('phrases',this)">💬 Frases</button>
+    <button class="atab" onclick="admTab('quiz',this)">🧠 Quiz</button>
+  </div>
+  <div id="ap-words">
+    <div class="aform">
+      <h3>➕ Nova palavra</h3>
+      <div class="frow">
+        <div><label class="flbl">Palavra (EN)</label><input class="finput" id="aW" placeholder="Beautiful"></div>
+        <div><label class="flbl">Tradução (PT)</label><input class="finput" id="aT" placeholder="Bonito(a)"></div>
+      </div>
+      <div class="frow">
+        <div><label class="flbl">Fonética</label><input class="finput" id="aPh" placeholder="/ˈbjuːtɪfəl/"></div>
+        <div><label class="flbl">Emoji</label><input class="finput" id="aEm" placeholder="✨"></div>
+      </div>
+      <div class="frow">
+        <div><label class="flbl">Categoria</label><select class="fselect" id="aCat"><option>Cumprimentos</option><option>Adjetivos</option><option>Substantivos</option><option>Verbos</option><option>Natureza</option></select></div>
+        <div><label class="flbl">Nível</label><select class="fselect" id="aLv"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></div>
+      </div>
+      <label class="flbl">Exemplo</label><input class="finput" id="aEx" placeholder='"What a beautiful day!"'>
+      <label class="flbl">Acesso</label><select class="fselect" id="aAcc"><option value="free">🆓 Gratuito</option><option value="premium">👑 Premium</option></select>
+      <button class="btn btn-green btn-full" style="margin-top:6px;" onclick="addWord()">✅ Adicionar palavra</button>
+    </div>
+    <div class="card"><div class="ct" style="margin-bottom:10px;">📋 Palavras (<span id="wCnt">20</span>)</div><div class="clist" id="wList"></div></div>
+  </div>
+  <div id="ap-phrases" class="hidden">
+    <div class="aform">
+      <h3>➕ Nova frase</h3>
+      <label class="flbl">Inglês</label><input class="finput" id="afEN" placeholder="Nice to meet you!">
+      <label class="flbl">Português</label><input class="finput" id="afPT" placeholder="Muito prazer!">
+      <label class="flbl">Contexto</label><input class="finput" id="afCtx" placeholder="Ao conhecer alguém">
+      <div class="frow">
+        <div><label class="flbl">Categoria</label><select class="fselect" id="afCat"><option>Social</option><option>Comunicação</option><option>Cotidiano</option><option>Viagem</option><option>Restaurante</option><option>Profissional</option></select></div>
+        <div><label class="flbl">Acesso</label><select class="fselect" id="afAcc"><option value="free">🆓 Grátis</option><option value="premium">👑 PRO</option></select></div>
+      </div>
+      <button class="btn btn-green btn-full" style="margin-top:6px;" onclick="addPhrase()">✅ Adicionar frase</button>
+    </div>
+    <div class="card"><div class="ct" style="margin-bottom:10px;">📋 Frases (<span id="phCnt">16</span>)</div><div class="clist" id="phList"></div></div>
+  </div>
+  <div id="ap-quiz" class="hidden">
+    <div class="aform">
+      <h3>➕ Nova pergunta</h3>
+      <label class="flbl">Pergunta</label><input class="finput" id="aqQ" placeholder="Complete: 'I ___ a student.'">
+      <label class="flbl">Resposta correta</label><input class="finput" id="aqA" placeholder="am">
+      <label class="flbl">Opções erradas (vírgula)</label><input class="finput" id="aqW" placeholder="is, are, be">
+      <div class="frow">
+        <div><label class="flbl">Categoria</label><input class="finput" id="aqCat" placeholder="Verbo To Be"></div>
+        <div><label class="flbl">Acesso</label><select class="fselect" id="aqAcc"><option value="free">🆓 Grátis</option><option value="premium">👑 PRO</option></select></div>
+      </div>
+      <label class="flbl">Explicação</label><input class="finput" id="aqEx" placeholder="Com I usamos sempre 'am'.">
+      <button class="btn btn-green btn-full" style="margin-top:6px;" onclick="addQuiz()">✅ Adicionar pergunta</button>
+    </div>
+    <div class="card"><div class="ct" style="margin-bottom:10px;">📋 Perguntas (<span id="qzCnt">12</span>)</div><div class="clist" id="qzList"></div></div>
+  </div>
+  <div style="margin-top:8px;">
+    <button class="btn btn-dark btn-full" onclick="logoutAdmin()">🚪 Sair do painel</button>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="ni active" onclick="navTo('home',this)"><div class="ni-i">🏠</div><div class="ni-l">Início</div></button>
+  <button class="ni" onclick="navTo('flashcards',this)"><div class="ni-i">🃏</div><div class="ni-l">Cards</div></button>
+  <button class="ni" onclick="navTo('quiz',this)"><div class="ni-i">🧠</div><div class="ni-l">Quiz</div></button>
+  <button class="ni" onclick="navTo('phrases',this)"><div class="ni-i">💬</div><div class="ni-l">Frases</div></button>
+  <button class="ni" onclick="navTo('progress',this)"><div class="ni-i">🏆</div><div class="ni-l">Progresso</div></button>
+</nav>
+
+<!-- PAYWALL - VALORES FIXOS -->
+<div class="moverlay" id="paywall" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <button class="mclose" onclick="document.getElementById('paywall').classList.remove('show')">✕</button>
+    <div class="pw-duck">🐥✨</div>
+    <div class="pw-title">EMA PRO</div>
+    <div class="pw-sub">Desbloqueie tudo e aprenda inglês sem limites, sem anúncios!</div>
+
+    <div class="plan-cards">
+      <!-- PLANO ANUAL -->
+      <div class="pcard sel" id="pa" onclick="selPlan('a')">
+        <div class="pbadge">🔥 Melhor oferta</div>
+        <div class="pc-row">
+          <div class="pc-left">
+            <div class="pc-name">👑 Anual</div>
+            <div class="pc-price">R$70<span>/ano</span></div>
+            <div class="pc-desc">= R$5,83/mês</div>
+            <span class="pc-economy">🎉 Economize 41%</span>
+          </div>
+          <div class="pradio"></div>
+        </div>
+      </div>
+      <!-- PLANO MENSAL -->
+      <div class="pcard" id="pm" onclick="selPlan('m')">
+        <div class="pc-row">
+          <div class="pc-left">
+            <div class="pc-name">📅 Mensal</div>
+            <div class="pc-price">R$9,90<span>/mês</span></div>
+            <div class="pc-desc">Cancele quando quiser</div>
+          </div>
+          <div class="pradio"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-list">
+      <div class="feat-row"><span class="feat-ic">✅</span> Flashcards e Quiz ilimitados</div>
+      <div class="feat-row"><span class="feat-ic">✅</span> Todas as frases desbloqueadas</div>
+      <div class="feat-row"><span class="feat-ic">✅</span> IA EMA Bot — conversação completa</div>
+      <div class="feat-row"><span class="feat-ic">✅</span> Pronúncia com guia fonético e prática</div>
+      <div class="feat-row"><span class="feat-ic">✅</span> Sem anúncios</div>
+      <div class="feat-row"><span class="feat-ic">✅</span> Suporte prioritário</div>
+    </div>
+
+    <!-- BOTÃO DE PAGAMENTO COM VALOR FIXO -->
+    <button class="pay-btn" id="payBtn" onclick="goMP()">
+      🛒 Assinar por <span id="payBtnPrice">R$70/ano</span>
+    </button>
+    <div class="pay-note">🔒 Pagamento seguro via Mercado Pago • Cancele quando quiser</div>
+
+    <div class="pay-demo-sep"></div>
+    <div class="pay-demo-lbl">[Demo — remover antes de publicar na loja]</div>
+    <button class="btn btn-outline btn-full" onclick="activatePRO()">🎁 Ativar PRO (demonstração)</button>
+  </div>
+</div>
+
+<!-- RECORDING -->
+<div class="moverlay" id="recModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="recmodal">
+    <div class="mhandle"></div>
+    <button class="mclose" onclick="document.getElementById('recModal').classList.remove('show')">✕</button>
+    <div style="font-size:48px;margin-bottom:7px;">🎙️</div>
+    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:900;" id="recW">Beautiful</div>
+    <div style="font-size:14px;color:var(--sky-d);font-weight:700;margin-bottom:5px;" id="recI">/ˈbjuːtɪfəl/</div>
+    <div class="rwaves" id="rWaves">
+      <div class="rwave" style="height:18px"></div><div class="rwave"></div>
+      <div class="rwave"></div><div class="rwave"></div>
+      <div class="rwave" style="height:18px"></div>
+    </div>
+    <button class="btn btn-red btn-full" onclick="startRec()">🔴 Começar a gravar</button>
+    <p style="font-size:11px;color:var(--text-l);margin-top:9px;">Simulação de prática de pronúncia</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="cel"></div>
+
+<script>
+// ════════════════ DATA ════════════════
+let words=[
+  {word:"Hello",ph:"/həˈloʊ/",tr:"Olá",ex:'"Hello, how are you?"',em:"👋",cat:"Cumprimentos",lv:"A1",ac:"free"},
+  {word:"Thank you",ph:"/θæŋk juː/",tr:"Obrigado(a)",ex:'"Thank you very much!"',em:"🙏",cat:"Cumprimentos",lv:"A1",ac:"free"},
+  {word:"Beautiful",ph:"/ˈbjuːtɪfəl/",tr:"Bonito(a)",ex:'"What a beautiful day!"',em:"✨",cat:"Adjetivos",lv:"A2",ac:"free"},
+  {word:"Delicious",ph:"/dɪˈlɪʃəs/",tr:"Delicioso(a)",ex:'"This food is delicious!"',em:"😋",cat:"Adjetivos",lv:"A2",ac:"free"},
+  {word:"Goodbye",ph:"/ˌɡʊdˈbaɪ/",tr:"Tchau",ex:'"Goodbye, see you soon!"',em:"👋",cat:"Cumprimentos",lv:"A1",ac:"free"},
+  {word:"Sunshine",ph:"/ˈsʌnʃaɪn/",tr:"Luz do sol",ex:'"I love the sunshine!"',em:"☀️",cat:"Natureza",lv:"A1",ac:"free"},
+  {word:"Understand",ph:"/ˌʌndərˈstænd/",tr:"Entender",ex:'"Do you understand?"',em:"🤔",cat:"Verbos",lv:"A2",ac:"free"},
+  {word:"Butterfly",ph:"/ˈbʌtərflaɪ/",tr:"Borboleta",ex:'"A butterfly landed on me!"',em:"🦋",cat:"Natureza",lv:"A1",ac:"free"},
+  {word:"Adventure",ph:"/ədˈvɛntʃər/",tr:"Aventura",ex:'"Life is an adventure!"',em:"🗺️",cat:"Substantivos",lv:"B1",ac:"premium"},
+  {word:"Friendship",ph:"/ˈfrɛndʃɪp/",tr:"Amizade",ex:'"Friendship is priceless!"',em:"🤝",cat:"Substantivos",lv:"B1",ac:"premium"},
+  {word:"Knowledge",ph:"/ˈnɒlɪdʒ/",tr:"Conhecimento",ex:'"Knowledge is power."',em:"📚",cat:"Substantivos",lv:"B2",ac:"premium"},
+  {word:"Celebrate",ph:"/ˈsɛlɪbreɪt/",tr:"Celebrar",ex:'"Let us celebrate!"',em:"🎉",cat:"Verbos",lv:"B1",ac:"premium"},
+  {word:"Incredible",ph:"/ɪnˈkrɛdɪbəl/",tr:"Incrível",ex:'"That is incredible!"',em:"🤩",cat:"Adjetivos",lv:"B1",ac:"premium"},
+  {word:"Comfortable",ph:"/ˈkʌmfərtəbəl/",tr:"Confortável",ex:'"This is very comfortable."',em:"🛋️",cat:"Adjetivos",lv:"B1",ac:"premium"},
+  {word:"Opportunity",ph:"/ˌɒpərˈtjuːnɪti/",tr:"Oportunidade",ex:'"This is a great opportunity!"',em:"🌟",cat:"Substantivos",lv:"B2",ac:"premium"},
+  {word:"Waterfall",ph:"/ˈwɔːtərfɔːl/",tr:"Cachoeira",ex:'"The waterfall is stunning!"',em:"🌊",cat:"Natureza",lv:"A2",ac:"premium"},
+  {word:"Confident",ph:"/ˈkɒnfɪdənt/",tr:"Confiante",ex:'"Be confident in yourself!"',em:"💪",cat:"Adjetivos",lv:"B1",ac:"premium"},
+  {word:"Challenge",ph:"/ˈtʃælɪndʒ/",tr:"Desafio",ex:'"Embrace every challenge!"',em:"🏆",cat:"Substantivos",lv:"B1",ac:"premium"},
+  {word:"Colorful",ph:"/ˈkʌlərfəl/",tr:"Colorido(a)",ex:'"What a colorful painting!"',em:"🎨",cat:"Adjetivos",lv:"A2",ac:"premium"},
+  {word:"Universe",ph:"/ˈjuːnɪvɜːrs/",tr:"Universo",ex:'"The universe is vast."',em:"🌌",cat:"Substantivos",lv:"B2",ac:"premium"},
+];
+let quizzes=[
+  {q:"Complete: 'I ___ a student.'",opts:["am","is","are","be"],ans:0,cat:"Verbo To Be",exp:"Com I usamos sempre 'am'.",ac:"free"},
+  {q:"Plural de 'child'?",opts:["childs","childes","children","childs'"],ans:2,cat:"Substantivos",exp:"Child → Children (irregular).",ac:"free"},
+  {q:"'She ___ to school every day.'",opts:["go","goes","going","went"],ans:1,cat:"Presente Simples",exp:"3ª pessoa: verbo + s/es.",ac:"free"},
+  {q:"Antônimo de 'hot'?",opts:["warm","cold","cool","freeze"],ans:1,cat:"Vocabulário",exp:"Hot=Quente → Cold=Frio.",ac:"free"},
+  {q:"'There ___ many people here.'",opts:["is","are","am","be"],ans:1,cat:"Verbo To Be",exp:"People é plural → 'there are'.",ac:"free"},
+  {q:"Frase correta?",opts:["I am go","I goes","I am going","I going"],ans:2,cat:"Continuous",exp:"Sujeito + am/is/are + verbo-ing.",ac:"premium"},
+  {q:"'Yesterday, I ___ to the park.'",opts:["go","going","went","gone"],ans:2,cat:"Passado",exp:"Go → Went (irregular).",ac:"premium"},
+  {q:"Significado de 'gorgeous'?",opts:["Horrível","Gordo","Deslumbrante","Cansado"],ans:2,cat:"Vocabulário",exp:"Gorgeous = deslumbrante, muito bonito.",ac:"premium"},
+  {q:"Comparativo de 'good'?",opts:["gooder","more good","best","better"],ans:3,cat:"Comparativos",exp:"Good → Better → Best.",ac:"premium"},
+  {q:"Significado de 'although'?",opts:["Portanto","Embora","Porque","Então"],ans:1,cat:"Conjunções",exp:"Although = Embora/Apesar de.",ac:"premium"},
+  {q:"'If it rains, I ___ stay home.'",opts:["will","would","shall","am"],ans:0,cat:"Condicional",exp:"1ª condicional: If+presente → will+inf.",ac:"premium"},
+  {q:"'How ___ does this cost?'",opts:["many","much","more","most"],ans:1,cat:"Quantificadores",exp:"Much=incontáveis. Many=contáveis.",ac:"premium"},
+];
+let phrases=[
+  {en:"Could you say that again, please?",pt:"Você poderia repetir, por favor?",ctx:"Quando não entendeu algo",cat:"Comunicação",ac:"free"},
+  {en:"Nice to meet you!",pt:"Muito prazer em conhecê-lo(a)!",ctx:"Ao conhecer alguém",cat:"Social",ac:"free"},
+  {en:"I'm sorry, I don't understand.",pt:"Desculpe, eu não entendo.",ctx:"Dificuldade de compreensão",cat:"Comunicação",ac:"free"},
+  {en:"What time is it?",pt:"Que horas são?",ctx:"Perguntando a hora",cat:"Cotidiano",ac:"free"},
+  {en:"Can I have the menu, please?",pt:"Posso ver o cardápio, por favor?",ctx:"Em restaurantes",cat:"Restaurante",ac:"free"},
+  {en:"Where is the nearest bathroom?",pt:"Onde fica o banheiro mais próximo?",ctx:"Localizando banheiro",cat:"Viagem",ac:"premium"},
+  {en:"I'd like to make a reservation.",pt:"Gostaria de fazer uma reserva.",ctx:"Hotel ou restaurante",cat:"Viagem",ac:"premium"},
+  {en:"How much does it cost?",pt:"Quanto custa isso?",ctx:"Comprando algo",cat:"Compras",ac:"premium"},
+  {en:"You are doing great!",pt:"Você está indo muito bem!",ctx:"Elogiando alguém",cat:"Social",ac:"premium"},
+  {en:"Take it easy!",pt:"Relaxa! Vai com calma!",ctx:"Acalmando alguém",cat:"Social",ac:"premium"},
+  {en:"I'm looking forward to it.",pt:"Estou ansioso(a) por isso.",ctx:"Expressar expectativa",cat:"Sentimentos",ac:"premium"},
+  {en:"That's a good point.",pt:"Esse é um bom ponto.",ctx:"Em reuniões/debates",cat:"Profissional",ac:"premium"},
+  {en:"Let's get started!",pt:"Vamos começar!",ctx:"Iniciando atividade",cat:"Cotidiano",ac:"premium"},
+  {en:"Could you help me, please?",pt:"Você poderia me ajudar?",ctx:"Pedindo ajuda",cat:"Comunicação",ac:"premium"},
+  {en:"It's up to you.",pt:"Fica a seu critério.",ctx:"Deixando a decisão para o outro",cat:"Social",ac:"premium"},
+  {en:"I'll be there in a minute.",pt:"Estarei lá em um minuto.",ctx:"Dizendo que vai chegar logo",cat:"Cotidiano",ac:"premium"},
+];
+const pronData=[
+  {word:"Beautiful",ipa:"/ˈbjuːtɪfəl/",syls:["Beau*","ti","ful"],tip:"O 'eau' soa como 'iu'",how:"Diga <strong>BIUU-ti-ful</strong>. O 'eau' soa como 'iu'. Acento na primeira sílaba!",lv:"A2"},
+  {word:"Comfortable",ipa:"/ˈkʌmfərtəbəl/",syls:["Com*","for","ta","ble"],tip:"O 'o' soa como 'ã'",how:"Diga <strong>CÃM-for-tã-bel</strong>. O 't' do meio quase some na fala rápida.",lv:"B1"},
+  {word:"Entrepreneur",ipa:"/ˌɒntrəprəˈnɜːr/",syls:["En","tre","pre","neur*"],tip:"Acento na última sílaba",how:"<strong>ÃN-trã-prã-NÊR</strong>. Palavra de origem francesa!",lv:"C1"},
+  {word:"Pronunciation",ipa:"/prəˌnʌnsiˈeɪʃən/",syls:["Pro","nun","ci","a*","tion"],tip:"Não é 'pronounciation'!",how:"<strong>Prã-NÃN-si-EI-shãn</strong>. Diferente de 'pronounce'!",lv:"B2"},
+  {word:"Necessary",ipa:"/ˈnɛsəsɛri/",syls:["Nec*","es","sa","ry"],tip:"Um 'c' e dois 's'",how:"<strong>NÉC-es-sã-ri</strong>. Acento na primeira sílaba.",lv:"B1"},
+  {word:"Wednesday",ipa:"/ˈwɛnzdeɪ/",syls:["Wednes*","day"],tip:"O 'd' do meio é mudo!",how:"<strong>WENZ-dei</strong>. O 'd' de Wednesday não se pronuncia!",lv:"A2"},
+  {word:"Vegetable",ipa:"/ˈvɛdʒtəbəl/",syls:["Veg*","ta","ble"],tip:"3 sílabas, não 4",how:"<strong>VÉJ-tã-bel</strong>. O 'e' de 'vege' some na fala natural.",lv:"A2"},
+  {word:"Colleague",ipa:"/ˈkɒliːɡ/",syls:["Col*","league"],tip:"O 'ue' final é mudo",how:"Diga <strong>COL-ig</strong>. O 'ue' final é completamente mudo!",lv:"B1"},
+];
+const scenarios={
+  "☕ Café":{
+    intro:{en:"Hi! Welcome to EMA Café! ☕ What can I get for you?",pt:"Oi! Bem-vindo ao Café EMA! O que posso te servir?",ph:"/haɪ ˈwɛlkəm/"},
+    replies:["I'd like a coffee, please","Do you have tea?","What do you recommend?","How much is it?"],
+    responses:{
+      "i'd like a coffee":{en:"Great choice! With milk or black?",pt:"Ótima escolha! Com leite ou puro?",ph:"/ɡreɪt tʃɔɪs/"},
+      "do you have tea":{en:"Yes! Green tea, black tea or chamomile. Which?",pt:"Sim! Chá verde, preto ou camomila. Qual prefere?",ph:"/jɛs/"},
+      "what do you recommend":{en:"I recommend our special latte — it's delicious!",pt:"Recomendo nosso latte especial — é delicioso!",ph:"/aɪ ˌrɛkəˈmɛnd/"},
+      "how much is it":{en:"The coffee is R$8,00. Anything else?",pt:"O café custa R$8,00. Mais alguma coisa?",ph:"/haʊ mʌtʃ/"},
+      "default":{en:"Of course! Anything else I can help with?",pt:"Claro! Posso ajudar com mais alguma coisa?",ph:"/ˈɒv kɔːs/"},
+    }
+  },
+  "✈️ Aeroporto":{
+    intro:{en:"Good morning! Welcome to EMA Airport. How can I help?",pt:"Bom dia! Bem-vindo ao Aeroporto EMA. Como posso ajudar?",ph:"/ɡʊd ˈmɔːnɪŋ/"},
+    replies:["Where is the gate?","I missed my flight","Can I check in here?","Where is the bathroom?"],
+    responses:{
+      "where is the gate":{en:"Your gate is B12. Turn right and go straight ahead!",pt:"Seu portão é o B12. Vire à direita e siga em frente!",ph:"/jɔːr ɡeɪt ɪz/"},
+      "i missed my flight":{en:"I'm sorry! Please go to the ticket counter for help.",pt:"Que pena! Por favor vá ao balcão de passagens.",ph:"/aɪm ˈsɒri/"},
+      "can i check in here":{en:"Yes! Please show me your passport and ticket.",pt:"Sim! Me mostre seu passaporte e passagem.",ph:"/jɛs/"},
+      "where is the bathroom":{en:"The bathroom is on your left, next to the café.",pt:"O banheiro fica à esquerda, ao lado do café.",ph:"/ðə ˈbɑːθruːm/"},
+      "default":{en:"Of course! I'm here to help. What do you need?",pt:"Claro! Estou aqui para ajudar. O que precisa?",ph:"/ˈɒv kɔːs/"},
+    }
+  },
+  "🏨 Hotel":{
+    intro:{en:"Good evening! Welcome to EMA Hotel. Do you have a reservation?",pt:"Boa noite! Bem-vindo ao Hotel EMA. Tem reserva?",ph:"/ɡʊd ˈiːvnɪŋ/"},
+    replies:["Yes, I have a reservation","I'd like a room please","What time is checkout?","Is breakfast included?"],
+    responses:{
+      "yes, i have a reservation":{en:"Wonderful! May I have your name, please?",pt:"Maravilhoso! Pode me dar seu nome?",ph:"/ˈwʌndərfəl/"},
+      "i'd like a room please":{en:"We have single and double rooms. Which do you prefer?",pt:"Temos quartos simples e duplos. Qual prefere?",ph:"/wiː hæv/"},
+      "what time is checkout":{en:"Checkout is at 12:00 noon. Need a late checkout?",pt:"O check-out é ao meio-dia. Precisa de check-out tardio?",ph:"/ˈtʃɛkaʊt ɪz/"},
+      "is breakfast included":{en:"Yes! Breakfast is served from 7 to 10 AM.",pt:"Sim! Café da manhã das 7h às 10h.",ph:"/jɛs/"},
+      "default":{en:"I'd be happy to help! What would you like to know?",pt:"Ficaria feliz em ajudar! O que gostaria de saber?",ph:"/aɪd biː ˈhæpi/"},
+    }
+  },
+  "🛒 Compras":{
+    intro:{en:"Hello! Welcome to EMA Store! Can I help you find something?",pt:"Olá! Bem-vindo à Loja EMA! Posso te ajudar?",ph:"/həˈloʊ ˈwɛlkəm/"},
+    replies:["How much does this cost?","Do you have this in my size?","I'm just looking","Where is the fitting room?"],
+    responses:{
+      "how much does this cost":{en:"This item costs R$59,90. It's on sale today!",pt:"Este item custa R$59,90. Está em promoção!",ph:"/haʊ mʌtʃ/"},
+      "do you have this in my size":{en:"What size are you? We have S, M, L and XL.",pt:"Qual seu tamanho? Temos P, M, G e GG.",ph:"/wɒt saɪz/"},
+      "i'm just looking":{en:"No problem! Let me know if you need help.",pt:"Sem problema! Me avise se precisar de ajuda.",ph:"/noʊ ˈprɒbləm/"},
+      "where is the fitting room":{en:"The fitting rooms are in the back, on the right.",pt:"Os provadores ficam no fundo, à direita.",ph:"/ðə ˈfɪtɪŋ ruːm/"},
+      "default":{en:"Sure! Let me know how I can help you!",pt:"Claro! Me diga como posso te ajudar!",ph:"/ʃʊr/"},
+    }
+  },
+};
+const catColors={Social:"#29ABE2",Comunicação:"#34C759",Cotidiano:"#FF9F0A",Viagem:"#AF52DE",Restaurante:"#FF3B30",Profissional:"#1CB0F6",Sentimentos:"#AC8E68",Compras:"#FF6B35"};
+const lvlColors={A1:"#34C759",A2:"#29ABE2",B1:"#FF9F0A",B2:"#AF52DE",C1:"#FF3B30"};
+const levels=[
+  {name:"Iniciante",em:"🐣",min:0,max:100},
+  {name:"Aprendiz",em:"📚",min:100,max:250},
+  {name:"Intermediário",em:"🌱",min:250,max:500},
+  {name:"Avançado",em:"🚀",min:500,max:1000},
+  {name:"Fluente",em:"🌟",min:1000,max:2000},
+  {name:"Expert",em:"🏆",min:2000,max:9999},
+];
+const achs=[
+  {icon:"🐣",name:"Iniciante",ok:true},
+  {icon:"📖",name:"Estudioso",ok:false},
+  {icon:"🔥",name:"Sequência",ok:false},
+  {icon:"🧠",name:"Quiz Master",ok:false},
+  {icon:"🗣️",name:"Falante",ok:false},
+  {icon:"🌟",name:"Expert",ok:false},
+];
+
+// ════ CREDENCIAIS E LINKS FIXOS ════
+const ADMIN_USER="andrerodrigoo", ADMIN_PASS="Brilhante123";
+// Links diretos com valor pré-definido no Mercado Pago
+const MP_MENSAL="https://link.mercadopago.com.br/cafradecorativoscasa";
+const MP_ANUAL="https://link.mercadopago.com.br/cafradecorativoscasa";
+const SITE_URL="https://ema-english.netlify.app";
+
+// ════ STATE ════
+let isPro=false,isAdmin=false;
+let xp=0,known=0,cards=0,qCorrect=0,qWrong=0,qStreak=0,qDaily=0;
+let fcIdx=0,fcCat="Todas",fcFiltered=[],fcStates=[];
+let pronIdx=0,selPlanVal='a',logoTaps=0,lastTap=0;
+let currentScen="☕ Café";
+const FREE_QUIZ=3,FREE_PHRASES=5;
+
+// ════ PERSIST ════
+function save(){
+  try{
+    localStorage.setItem('ema3_xp',xp);
+    localStorage.setItem('ema3_known',known);
+    localStorage.setItem('ema3_cards',cards);
+    localStorage.setItem('ema3_qc',qCorrect);
+    localStorage.setItem('ema3_pro',isPro);
+    localStorage.setItem('ema3_qd',qDaily+'|'+new Date().toDateString());
+  }catch(e){}
+}
+function load(){
+  try{
+    xp=parseInt(localStorage.getItem('ema3_xp'))||0;
+    known=parseInt(localStorage.getItem('ema3_known'))||0;
+    cards=parseInt(localStorage.getItem('ema3_cards'))||0;
+    qCorrect=parseInt(localStorage.getItem('ema3_qc'))||0;
+    isPro=localStorage.getItem('ema3_pro')==='true';
+    const qd=localStorage.getItem('ema3_qd')||'';
+    const[c,d]=qd.split('|');
+    qDaily=d===new Date().toDateString()?parseInt(c)||0:0;
+  }catch(e){}
+}
+
+// ════ PRO ════
+function applyPro(){
+  document.getElementById('proBadge').classList.toggle('hidden',!isPro);
+  document.getElementById('adCard').classList.toggle('hidden',isPro);
+  document.getElementById('homeUpsell').classList.toggle('hidden',isPro);
+  document.getElementById('progUpsell').classList.toggle('hidden',isPro);
+  if(isPro){
+    ['aiPro','pronPro'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+    document.getElementById('pronLocked').classList.add('hidden');
+    document.getElementById('pronUnlocked').classList.remove('hidden');
+    renderPronWord();
+  }
+}
+function activatePRO(){
+  isPro=true;save();applyPro();
+  document.getElementById('paywall').classList.remove('show');
+  celebrate();showToast('🎉 EMA PRO ativado! Bem-vindo(a)!');
+}
+function openPaywall(){document.getElementById('paywall').classList.add('show');}
+function selPlan(p){
+  selPlanVal=p;
+  document.getElementById('pm').classList.toggle('sel',p==='m');
+  document.getElementById('pa').classList.toggle('sel',p==='a');
+  // Atualiza o botão com o valor correto
+  document.getElementById('payBtnPrice').textContent=p==='a'?'R$70/ano':'R$9,90/mês';
+}
+// PAGAMENTO COM VALOR FIXO — vai direto para o link do Mercado Pago
+function goMP(){
+  const link=selPlanVal==='a'?MP_ANUAL:MP_MENSAL;
+  showToast('🛒 Abrindo Mercado Pago...');
+  setTimeout(()=>window.open(link,'_blank'),700);
+}
+
+// ════ LOGIN ════
+function openLogin(){document.getElementById('loginScreen').style.display='flex';}
+function closeLogin(){document.getElementById('loginScreen').style.display='none';}
+function doLogin(){
+  const u=document.getElementById('lgU').value.trim().replace(/\s/g,'');
+  const p=document.getElementById('lgP').value.trim().replace(/\s/g,'');
+  const err=document.getElementById('lgErr');
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    isAdmin=true;isPro=true;save();applyPro();
+    closeLogin();goScreen('admin');
+    showToast('🔐 Bem-vindo, Admin!');
+    err.classList.remove('show');
+    admRenderWords();admRenderPhrases();admRenderQuiz();
+  }else{
+    err.classList.add('show');
+    setTimeout(()=>err.classList.remove('show'),3000);
+  }
+}
+function logoutAdmin(){isAdmin=false;goScreen('home');showToast('👋 Saiu do painel');}
+
+// ════ NAV ════
+function navTo(s,btn){
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  goScreen(s);
+}
+function goScreen(s){
+  document.querySelectorAll('.screen').forEach(sc=>sc.classList.remove('active'));
+  document.getElementById('screen-'+s).classList.add('active');
+  document.getElementById('scroll').scrollTop=0;
+  if(s==='progress')updateProgress();
+  if(s==='ai')scrollChat();
+}
+function handleAI(){isPro?goScreen('ai'):openPaywall();}
+function handlePron(){isPro?goScreen('pronunciation'):openPaywall();}
+function openSite(){window.open(SITE_URL,'_blank');}
+function setGreet(){
+  const h=new Date().getHours();
+  document.getElementById('greet').textContent=h<12?'Bom dia! 👋':h<18?'Boa tarde! ☀️':'Boa noite! 🌙';
+}
+
+// ════ XP ════
+function addXP(n){xp+=n;cards++;updateXPDisplay();save();}
+function updateXPDisplay(){
+  document.getElementById('xpVal').textContent=xp;
+  const lv=getLevel();
+  const pct=Math.min(100,((xp-lv.min)/(lv.max-lv.min))*100);
+  const xb=document.getElementById('xpBar');
+  if(xb)xb.style.width=pct+'%';
+}
+function getLevel(){for(let i=levels.length-1;i>=0;i--)if(xp>=levels[i].min)return levels[i];return levels[0];}
+function updateProgress(){
+  const lv=getLevel();
+  const pct=Math.min(100,((xp-lv.min)/(lv.max-lv.min))*100);
+  document.getElementById('lvlEm').textContent=lv.em;
+  document.getElementById('lvlName').textContent=lv.name;
+  document.getElementById('lvlXP').textContent=`${xp} / ${lv.max} XP`;
+  document.getElementById('lvlFill').style.width=pct+'%';
+  document.getElementById('stCards').textContent=cards;
+  document.getElementById('stKnown').textContent=known;
+  document.getElementById('stXP').textContent=xp;
+  document.getElementById('stQC').textContent=qCorrect;
+}
+
+// ════ FLASHCARDS ════
+function buildCats(){
+  const cats=['Todas',...new Set(words.map(w=>w.cat))];
+  document.getElementById('catRow').innerHTML=cats.map(c=>
+    `<button class="chip ${c==='Todas'?'active':''}" onclick="setCat('${c}',this)">${c}</button>`
+  ).join('');
+}
+function setCat(c,btn){
+  fcCat=c;
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFCFilter();
+}
+function applyFCFilter(){
+  const all=fcCat==='Todas'?words:words.filter(w=>w.cat===fcCat);
+  fcFiltered=isPro?all:all.filter(w=>w.ac==='free');
+  if(!fcFiltered.length)fcFiltered=words.filter(w=>w.ac==='free');
+  fcIdx=0;fcStates=new Array(fcFiltered.length).fill(null);
+  renderFC();
+}
+function renderFC(){
+  const c=fcFiltered[fcIdx];
+  document.getElementById('fcLv').textContent=c.lv;
+  document.getElementById('fcEm').textContent=c.em;
+  document.getElementById('fcEm2').textContent=c.em;
+  document.getElementById('fcWd').textContent=c.word;
+  document.getElementById('fcPh').textContent=c.ph;
+  document.getElementById('fcTr').textContent=c.tr;
+  document.getElementById('fcEx').textContent=c.ex;
+  document.getElementById('fcCtr').textContent=`${fcIdx+1}/${fcFiltered.length}`;
+  document.getElementById('flipcard').classList.remove('flipped');
+  renderDots();
+}
+function renderDots(){
+  document.getElementById('fcDots').innerHTML=fcFiltered.map((_,i)=>{
+    let cl='';
+    if(i===fcIdx)cl='cur';else if(fcStates[i]===true)cl='ok';else if(fcStates[i]===false)cl='bad';
+    return`<div class="dot ${cl}"></div>`;
+  }).join('');
+}
+function flipFC(){document.getElementById('flipcard').classList.toggle('flipped');}
+function fcWord(){return fcFiltered[fcIdx]?.word||'';}
+function markFC(ok){
+  fcStates[fcIdx]=ok;
+  if(ok){known++;addXP(10);celebrate();}else addXP(2);
+  save();setTimeout(nextFC,300);
+}
+function nextFC(){
+  const nxt=(fcIdx+1)%fcFiltered.length;
+  if(!isPro&&fcFiltered[nxt]?.ac==='premium'){
+    showToast('👑 Palavra PRO! Assine para desbloquear.');fcIdx=0;
+  }else{fcIdx=nxt;}
+  renderFC();
+}
+
+// ════ QUIZ ════
+function loadQuiz(){
+  if(!isPro&&qDaily>=FREE_QUIZ){
+    document.getElementById('qLimit').classList.remove('hidden');
+    document.getElementById('qCont').classList.add('hidden');return;
+  }
+  document.getElementById('qLimit').classList.add('hidden');
+  document.getElementById('qCont').classList.remove('hidden');
+  const pool=isPro?quizzes:quizzes.filter(q=>q.ac==='free');
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('qCat').textContent=q.cat;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFb').className='qfb';
+  document.getElementById('nextQBtn').style.display='none';
+  document.getElementById('qFill').style.width=(Math.min(100,(qDaily/(isPro?100:FREE_QUIZ))*100))+'%';
+  const sh=q.opts.map((o,i)=>({t:o,c:i===q.ans})).sort(()=>Math.random()-.5);
+  document.getElementById('qOpts').innerHTML=sh.map((o,i)=>
+    `<button class="qopt" onclick="answerQ(this,${o.c},'${q.exp.replace(/'/g,"\\'")}')">
+      <span class="opt-l">${String.fromCharCode(65+i)}</span>${o.t}
+    </button>`
+  ).join('');
+}
+function answerQ(btn,ok,exp){
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  btn.classList.add(ok?'correct':'wrong');
+  const fb=document.getElementById('qFb');
+  if(ok){
+    qCorrect++;qStreak++;addXP(15+qStreak*2);
+    fb.className='qfb show correct';
+    document.getElementById('fbDuck').textContent='🐥';
+    document.getElementById('fbText').textContent='🎉 Correto! '+exp;
+    if(qStreak>=3)celebrate();
+  }else{
+    qWrong++;qStreak=0;
+    const h=document.querySelectorAll('.hrt');
+    if(h[qWrong-1])h[qWrong-1].classList.add('lost');
+    fb.className='qfb show wrong';
+    document.getElementById('fbDuck').textContent='😢';
+    document.getElementById('fbText').textContent='💡 '+exp;
+  }
+  qDaily++;
+  document.getElementById('qC').textContent=qCorrect;
+  document.getElementById('qW').textContent=qWrong;
+  document.getElementById('qS').textContent=qStreak;
+  document.getElementById('nextQBtn').style.display='block';
+  save();
+}
+
+// ════ PHRASES ════
+function renderPhrases(search){
+  const q=(search||'').toLowerCase();
+  let list=q?phrases.filter(p=>p.en.toLowerCase().includes(q)||p.pt.toLowerCase().includes(q)):phrases;
+  const free=list.filter(p=>p.ac==='free');
+  const toShow=isPro?list:free.slice(0,FREE_PHRASES);
+  const showBanner=!isPro&&(free.length>FREE_PHRASES||list.some(p=>p.ac==='premium'));
+  document.getElementById('pCont').innerHTML=toShow.map(p=>{
+    const c=catColors[p.cat]||'#888';
+    return`<div class="phrase-item">
+      <span class="pcat" style="background:${c}18;color:${c};">${p.cat}</span>
+      <div class="pen">${p.en}</div>
+      <div class="ppt">${p.pt}</div>
+      <div class="pctx">📍 ${p.ctx}</div>
+      <button class="play-btn" onclick="speak('${p.en.replace(/'/g,"\\'")}')">🔊 Ouvir</button>
+    </div>`;
+  }).join('');
+  document.getElementById('pLimit').classList.toggle('hidden',!showBanner);
+}
+function filterPhrases(){renderPhrases(document.getElementById('pSearch').value);}
+
+// ════ AI CHAT ════
+function buildScenarios(){
+  document.getElementById('scenRow').innerHTML=Object.keys(scenarios).map(k=>
+    `<button class="sc-btn ${k===currentScen?'active':''}" onclick="changeScen('${k}',this)">${k}</button>`
+  ).join('');
+}
+function changeScen(s,btn){
+  currentScen=s;
+  document.querySelectorAll('.sc-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  resetChat();
+}
+function startChat(){
+  document.getElementById('chatBox').innerHTML='';
+  const sc=scenarios[currentScen];
+  setTimeout(()=>addBubble('ema',sc.intro.en,sc.intro.pt,sc.intro.ph),400);
+  updateQR();
+}
+function resetChat(){startChat();}
+function addBubble(who,en,pt,ph,typing=false){
+  const box=document.getElementById('chatBox');
+  if(typing){
+    const td=document.createElement('div');
+    td.className='brow';td.id='typingRow';
+    td.innerHTML=`<span class="bav">🐥</span><div class="bubble ema"><div class="typing"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div>`;
+    box.appendChild(td);scrollChat();return;
+  }
+  const d=document.createElement('div');
+  d.className=`brow ${who==='me'?'me':''}`;
+  d.innerHTML=`<span class="bav">${who==='me'?'👤':'🐥'}</span>
+    <div class="bubble ${who}" onclick="speak('${en.replace(/'/g,"\\'")}')">
+      <div class="b-en">${en}</div>
+      <div class="b-pt">${pt}</div>
+      <div class="b-ph">🔊 ${ph}</div>
+    </div>`;
+  box.appendChild(d);scrollChat();
+}
+function scrollChat(){
+  const b=document.getElementById('chatBox');
+  setTimeout(()=>b.scrollTop=b.scrollHeight,100);
+}
+function updateQR(){
+  const sc=scenarios[currentScen];
+  document.getElementById('qReplies').innerHTML=(sc.replies||[]).map(r=>
+    `<button class="qr" onclick="sendQuick('${r.replace(/'/g,"\\'")}')"> ${r}</button>`
+  ).join('');
+}
+function sendQuick(t){document.getElementById('chatInp').value=t;sendMsg();}
+function sendMsg(){
+  const inp=document.getElementById('chatInp');
+  const txt=inp.value.trim();if(!txt)return;
+  inp.value='';
+  addBubble('me',txt,translateSimple(txt),'/'+txt.slice(0,6)+'…/');
+  addBubble('ema','','','',true);
+  setTimeout(()=>{
+    document.getElementById('typingRow')?.remove();
+    const sc=scenarios[currentScen];
+    const key=Object.keys(sc.responses).find(k=>k!=='default'&&txt.toLowerCase().includes(k));
+    const r=sc.responses[key||'default'];
+    addBubble('ema',r.en,r.pt,r.ph);
+    addXP(5);updateQR();
+  },1100+Math.random()*600);
+}
+function translateSimple(t){
+  const map={hello:"Olá",hi:"Oi",yes:"Sim",no:"Não",please:"Por favor","thank you":"Obrigado",good:"Bom",okay:"Ok",great:"Ótimo",sorry:"Desculpe"};
+  const k=Object.keys(map).find(k=>t.toLowerCase().includes(k));
+  return k?map[k]:"(tradução automática)";
+}
+
+// ════ PRONUNCIATION ════
+function renderPronWord(){
+  if(!isPro)return;
+  const p=pronData[pronIdx];
+  document.getElementById('pWord').textContent=p.word;
+  document.getElementById('pIpa').textContent=p.ipa;
+  document.getElementById('pLv').textContent=p.lv;
+  document.getElementById('pTip').textContent='💡 '+p.tip;
+  document.getElementById('pHow').innerHTML=p.how;
+  document.getElementById('recW').textContent=p.word;
+  document.getElementById('recI').textContent=p.ipa;
+  document.getElementById('pSyls').innerHTML=p.syls.map(s=>{
+    const st=s.endsWith('*');
+    return`<div class="syl ${st?'stress':''}">${st?s.slice(0,-1):s}</div>`;
+  }).join('');
+}
+function renderPronList(){
+  document.getElementById('pronList').innerHTML=pronData.map((p,i)=>
+    `<div class="pron-row" onclick="selPron(${i})">
+      <div><div class="pr-word">${p.word}</div><div class="pr-ipa">${p.ipa}</div></div>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <span class="lv-tag" style="background:${lvlColors[p.lv]||'#aaa'}">${p.lv}</span>
+        <span style="font-size:19px;cursor:pointer" onclick="event.stopPropagation();speak('${p.word}')">🔊</span>
+      </div>
+    </div>`
+  ).join('');
+}
+function selPron(i){pronIdx=i;renderPronWord();document.getElementById('scroll').scrollTop=0;}
+function speakPron(){speak(pronData[pronIdx].word);}
+function speakPronSlow(){speak(pronData[pronIdx].word,.5);}
+function openRec(){document.getElementById('recModal').classList.add('show');}
+function startRec(){
+  document.getElementById('rWaves').classList.add('active');
+  setTimeout(()=>{
+    document.getElementById('rWaves').classList.remove('active');
+    document.getElementById('recModal').classList.remove('show');
+    addXP(20);celebrate();showToast('🎉 +20 XP! Boa pronúncia!');
+  },2400);
+}
+
+// ════ SPEECH ════
+function speak(t,r){
+  if('speechSynthesis'in window){
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang='en-US';if(r)u.rate=r;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ════ ACHIEVEMENTS ════
+function renderAch(){
+  document.getElementById('achGrid').innerHTML=achs.map(a=>
+    `<div class="ach ${a.ok?'ok':''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-name">${a.name}</div>
+    </div>`
+  ).join('');
+}
+
+// ════ CELEBRATE / TOAST ════
+function celebrate(){
+  const cel=document.getElementById('cel');
+  cel.style.display='block';cel.innerHTML='';
+  const cs=['#29ABE2','#34C759','#FFD900','#FF3B30','#AF52DE','#FF9F0A'];
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');c.className='cp';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cs[~~(Math.random()*cs.length)]};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.5}s;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    cel.appendChild(c);
+  }
+  setTimeout(()=>cel.style.display='none',4000);
+}
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ════ ADMIN ════
+function admTab(t,btn){
+  document.querySelectorAll('[id^="ap-"]').forEach(s=>s.classList.add('hidden'));
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ap-'+t).classList.remove('hidden');
+  btn.classList.add('active');
+}
+function addWord(){
+  const w=document.getElementById('aW').value.trim();
+  const t=document.getElementById('aT').value.trim();
+  if(!w||!t){showToast('⚠️ Preencha palavra e tradução!');return;}
+  words.push({word:w,ph:document.getElementById('aPh').value,tr:t,ex:document.getElementById('aEx').value,em:document.getElementById('aEm').value||'📝',cat:document.getElementById('aCat').value,lv:document.getElementById('aLv').value,ac:document.getElementById('aAcc').value});
+  ['aW','aT','aPh','aEx','aEm'].forEach(id=>document.getElementById(id).value='');
+  admRenderWords();buildCats();applyFCFilter();showToast('✅ Palavra adicionada!');
+}
+function addPhrase(){
+  const en=document.getElementById('afEN').value.trim();
+  const pt=document.getElementById('afPT').value.trim();
+  if(!en||!pt){showToast('⚠️ Preencha os campos!');return;}
+  phrases.push({en,pt,ctx:document.getElementById('afCtx').value,cat:document.getElementById('afCat').value,ac:document.getElementById('afAcc').value});
+  ['afEN','afPT','afCtx'].forEach(id=>document.getElementById(id).value='');
+  admRenderPhrases();renderPhrases();showToast('✅ Frase adicionada!');
+}
+function addQuiz(){
+  const q=document.getElementById('aqQ').value.trim();
+  const a=document.getElementById('aqA').value.trim();
+  const w=document.getElementById('aqW').value.trim();
+  if(!q||!a||!w){showToast('⚠️ Preencha todos os campos!');return;}
+  quizzes.push({q,opts:[a,...w.split(',').map(s=>s.trim())],ans:0,cat:document.getElementById('aqCat').value,exp:document.getElementById('aqEx').value,ac:document.getElementById('aqAcc').value});
+  ['aqQ','aqA','aqW','aqCat','aqEx'].forEach(id=>document.getElementById(id).value='');
+  admRenderQuiz();showToast('✅ Pergunta adicionada!');
+}
+function admRenderWords(){
+  document.getElementById('wCnt').textContent=words.length;
+  document.getElementById('wList').innerHTML=words.slice(-6).reverse().map((w,i)=>
+    `<div class="citem"><div><div class="ci-w">${w.em} ${w.word} — ${w.tr}</div><div class="ci-m">${w.cat} • ${w.lv} • ${w.ac==='premium'?'👑':'🆓'}</div></div>
+    <button class="ibtn ibtn-del" onclick="delWord(${words.length-1-i})">🗑️</button></div>`
+  ).join('');
+}
+function admRenderPhrases(){
+  document.getElementById('phCnt').textContent=phrases.length;
+  document.getElementById('phList').innerHTML=phrases.slice(-5).reverse().map((p,i)=>
+    `<div class="citem"><div><div class="ci-w">${p.en}</div><div class="ci-m">${p.cat} • ${p.ac==='premium'?'👑':'🆓'}</div></div>
+    <button class="ibtn ibtn-del" onclick="delPhrase(${phrases.length-1-i})">🗑️</button></div>`
+  ).join('');
+}
+function admRenderQuiz(){
+  document.getElementById('qzCnt').textContent=quizzes.length;
+  document.getElementById('qzList').innerHTML=quizzes.slice(-5).reverse().map((q,i)=>
+    `<div class="citem"><div><div class="ci-w">${q.q}</div><div class="ci-m">${q.cat} • ${q.ac==='premium'?'👑':'🆓'}</div></div>
+    <button class="ibtn ibtn-del" onclick="delQuiz(${quizzes.length-1-i})">🗑️</button></div>`
+  ).join('');
+}
+function delWord(i){words.splice(i,1);admRenderWords();applyFCFilter();showToast('🗑️ Removido!');}
+function delPhrase(i){phrases.splice(i,1);admRenderPhrases();renderPhrases();showToast('🗑️ Removido!');}
+function delQuiz(i){quizzes.splice(i,1);admRenderQuiz();showToast('🗑️ Removido!');}
+
+// ════ INIT ════
+function init(){
+  load();setGreet();
+  buildCats();applyFCFilter();loadQuiz();
+  renderPhrases();buildScenarios();startChat();
+  renderPronList();renderAch();updateXPDisplay();applyPro();
+  // Login: toque rápido 5x no logo
+  document.getElementById('hLogo').addEventListener('click',()=>{
+    const now=Date.now();
+    logoTaps=(now-lastTap<600)?logoTaps+1:1;
+    lastTap=now;
+    if(logoTaps>=5){logoTaps=0;openLogin();}
+  });
+}
+window.addEventListener('load',init);
+</script>
+</body>
+</html>
